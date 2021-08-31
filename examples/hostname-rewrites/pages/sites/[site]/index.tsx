@@ -1,19 +1,27 @@
+import Link from 'next/link'
+
 export default function Index(props){
 
     return (
         <>
         <div>
             <h1>{props.name}</h1>
-            <p>Subdomain: {props.subdomain}.vercel.sh</p>
-            {
-                props.customDomain &&
-                <p>Custom Domain: {props.customDomain}</p>
-            }
         </div>
         <div>
-            <a href="https://test-site-1.vercel.sh">test-site-1.vercel.sh  •</a>
-            <a href="https://test-site-2.vercel.sh">  test-site-2.vercel.sh  •</a>
-            <a href="https://test-site-3.vercel.sh">  test-site-3.vercel.sh</a>
+            <Link href="/">
+                <a style={{marginRight: "10px"}}>Home</a>
+            </Link>
+            <Link href="/about">
+                <a>About</a>
+            </Link>
+        </div>
+        <div>
+            <p>More examples:</p>
+            <ul>
+                <li><a href="https://test-site-1.vercel.sh">test-site-1.vercel.sh</a></li>
+                <li><a href="https://test-site-2.vercel.sh">test-site-2.vercel.sh</a></li>
+                <li><a href="https://test-site-3.vercel.sh">test-site-3.vercel.sh</a></li>
+            </ul>
         </div>
         </>
     )
@@ -48,7 +56,7 @@ export async function getStaticProps({ params: {site} }) {
     const customDomain = site.includes('.') ? true : false
   
     // fetch data from mock database using the site value as the key
-    const data = mockDB.filter(item => item.subdomain == site);
+    const data = mockDB.filter(item => customDomain ? item.customDomain == site : item.subdomain == site);
 
     return { 
         props: {...data[0]},
