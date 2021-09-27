@@ -1,18 +1,11 @@
 import type { EdgeRequest, EdgeResponse } from 'next'
+import { setBucket } from '@lib/ab-testing'
+import { HOME_BUCKETS } from '@lib/buckets'
 
-export default function (req: EdgeRequest, res: EdgeResponse) {
-  // check if there is a cookie called "bucket"
-  let bucket = req.cookies.bucket
+export default function middleware(req: EdgeRequest, res: EdgeResponse) {
+  // Get and set the bucket cookie
+  const bucket = setBucket(req, res, HOME_BUCKETS, 'bucket-home')
 
-  // if the "bucket" cookie doesn't exist
-  if (!bucket) {
-    // randomly assign values "a" or "b" to the bucket variable
-    bucket = Math.random() >= 0.5 ? 'a' : 'b'
-
-    // set "bucket" cookie to the bucket variable
-    res.cookie('bucket', bucket)
-  }
-
-  // rewrite content according to the value of the bucket variable
+  // rewrite to the assigned bucket
   res.rewrite(`/home/${bucket}`)
 }
