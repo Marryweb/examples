@@ -1,9 +1,9 @@
 {
-  "name": "ip-blocking-datadome",
+  "name": "api-rate-limit-and-tokens",
   "version": "1.0.0",
   "main": "index.js",
   "repository": "https://github.com/vercel-customer-feedback/edge-functions.git",
-  "author": "Bel Curcio <bel@vercel.com>",
+  "author": "Luis Alvarez <luis@vercel.com>",
   "license": "MIT",
   "scripts": {
     "dev": "next",
