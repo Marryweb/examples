@@ -1,3 +1,8 @@
+/**
+ * Upstash REST and Edge API utils.
+ * Note: We use this lib in multiple demos, feel free to
+ * use it in your own projects.
+ */
 async function upstash({
   url,
   token,
